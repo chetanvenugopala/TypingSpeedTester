@@ -45,25 +45,20 @@ TypingSpeedTester/
 ├── TypingSpeedTester_Report.pdf  # Project report (PDF)
 ├── TypingSpeedTester_Report.docx # Project report (Word)
 ├── TypingSpeedTester_Viva_Questions.pdf  # Viva Q&A
-└── TypingSpeedTester_Presentation.pptx  # Presentation slides
+├── TypingSpeedTester_Presentation.pptx  # Presentation slides
+├── TypingSpeedTester_Presentation.pdf   # Same slides as PDF
+└── screenshots/                  # App screenshots (PNG)
 ```
 
-## 📸 Sample Output
+## Screenshots
 
-```
-╔══════════════════════════════════════════════════════╗
-║  ⌨️   T Y P I N G   S P E E D   T E S T E R          ║
-║  Test your WPM • Accuracy • Reaction Time             ║
-╚══════════════════════════════════════════════════════╝
+| Menu | Results |
+|---|---|
+| ![Menu](screenshots/1_menu.png) | ![Results](screenshots/5_results.png) |
 
-  Select Difficulty:
-
-  [1]  🌱 Easy          Short, simple sentences
-  [2]  🔥 Medium        Longer, meaningful phrases
-  [3]  💀 Hard          Technical & complex words
-  [4]  📊 Leaderboard
-  [5]  ❌ Quit
-```
+| Sentence | Countdown | Leaderboard |
+|---|---|---|
+| ![Text](screenshots/2_text.png) | ![Countdown](screenshots/3_countdown.png) | ![Leaderboard](screenshots/6_leaderboard.png) |
 
 ## 📄 License
 

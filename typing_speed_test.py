@@ -1,6 +1,6 @@
 """
 ╔══════════════════════════════════════╗
-║       ⌨️  TYPING SPEED TESTER        ║
+║        TYPING SPEED TESTER        ║
 ║     Test Your Typing Speed & WPM     ║
 ╚══════════════════════════════════════╝
 """
@@ -43,11 +43,14 @@ def center(text, width=56):
 
 def banner():
     clear()
+    w = 54
+    title = "T Y P I N G   S P E E D   T E S T E R"
+    sub   = "WPM  |  Accuracy  |  Leaderboard"
     print()
-    print(f"{C.CYAN}╔══════════════════════════════════════════════════════╗{C.RESET}")
-    print(f"{C.CYAN}║{C.RESET}  {C.BOLD}{C.YELLOW}⌨️   T Y P I N G   S P E E D   T E S T E R          {C.CYAN}║{C.RESET}")
-    print(f"{C.CYAN}║{C.RESET}  {C.DIM}Test your WPM • Accuracy • Reaction Time           {C.CYAN} ║{C.RESET}")
-    print(f"{C.CYAN}╚══════════════════════════════════════════════════════╝{C.RESET}")
+    print(f"{C.CYAN}╔{'═' * w}╗{C.RESET}")
+    print(f"{C.CYAN}║{C.RESET}{C.BOLD}{C.WHITE}{title.center(w)}{C.RESET}{C.CYAN}║{C.RESET}")
+    print(f"{C.CYAN}║{C.RESET}{C.DIM}{sub.center(w)}{C.RESET}{C.CYAN}║{C.RESET}")
+    print(f"{C.CYAN}╚{'═' * w}╝{C.RESET}")
     print()
 
 # ─── Word Bank ───────────────────────────────────────────────────────────────
@@ -82,12 +85,12 @@ TEXTS = {
 }
 
 WPM_RATINGS = [
-    (0,   20,  "🐢 Tortoise",    C.RED,     "Keep practicing! You'll improve!"),
-    (21,  40,  "🦆 Duckling",    C.ORANGE,  "Good start! Rome wasn't built in a day."),
-    (41,  60,  "🐇 Rabbit",      C.YELLOW,  "Decent pace! Above average human speed."),
-    (61,  80,  "🐆 Cheetah",     C.GREEN,   "Impressive! You type faster than most."),
-    (81,  100, "🚀 Rocket",      C.CYAN,    "Outstanding! Professional typing speed!"),
-    (101, 999, "⚡ Lightning",   C.MAGENTA, "LEGENDARY! Are you even human?!"),
+    (0,   20,  "Tortoise",    C.RED,     "Keep practicing! You'll improve!"),
+    (21,  40,  "Duckling",    C.ORANGE,  "Good start! Rome wasn't built in a day."),
+    (41,  60,  "Rabbit",      C.YELLOW,  "Decent pace! Above average human speed."),
+    (61,  80,  "Cheetah",     C.GREEN,   "Impressive! You type faster than most."),
+    (81,  100, "Rocket",      C.CYAN,    "Outstanding! Professional typing speed!"),
+    (101, 999, "Lightning",   C.MAGENTA, "LEGENDARY! Are you even human?!"),
 ]
 
 ACCURACY_RATINGS = [
@@ -151,15 +154,15 @@ def choose_difficulty():
     print(f"  {C.BOLD}{C.WHITE}Select Difficulty:{C.RESET}")
     print()
     difficulties = [
-        ("1", "easy",   "🌱 Easy",   "Short, simple sentences",    C.GREEN),
-        ("2", "medium", "🔥 Medium", "Longer, meaningful phrases",  C.YELLOW),
-        ("3", "hard",   "💀 Hard",   "Technical & complex words",   C.RED),
+        ("1", "easy",   "Easy",   "Short, simple sentences",    C.GREEN),
+        ("2", "medium", "Medium", "Longer, meaningful phrases",  C.YELLOW),
+        ("3", "hard",   "Hard",   "Technical & complex words",   C.RED),
     ]
     for key, _, label, desc, color in difficulties:
         print(f"  {color}[{key}]{C.RESET}  {C.BOLD}{label:<14}{C.RESET}  {C.DIM}{desc}{C.RESET}")
     print()
-    print(f"  {C.CYAN}[4]{C.RESET}  {C.BOLD}📊 Leaderboard{C.RESET}")
-    print(f"  {C.CYAN}[5]{C.RESET}  {C.BOLD}❌ Quit{C.RESET}")
+    print(f"  {C.CYAN}[4]{C.RESET}  {C.BOLD}Leaderboard{C.RESET}")
+    print(f"  {C.CYAN}[5]{C.RESET}  {C.BOLD}Quit{C.RESET}")
     print()
     
     while True:
@@ -195,7 +198,7 @@ def run_test(difficulty):
     banner()
     
     diff_colors = {"easy": C.GREEN, "medium": C.YELLOW, "hard": C.RED}
-    diff_labels = {"easy": "🌱 EASY", "medium": "🔥 MEDIUM", "hard": "💀 HARD"}
+    diff_labels = {"easy": "EASY", "medium": "MEDIUM", "hard": "HARD"}
     
     print(f"  Difficulty: {diff_colors[difficulty]}{C.BOLD}{diff_labels[difficulty]}{C.RESET}")
     print(f"  Words: {C.CYAN}{len(text.split())}{C.RESET}   |   Characters: {C.CYAN}{len(text)}{C.RESET}")
@@ -251,7 +254,7 @@ def show_results(original, typed, wpm, word_acc, char_acc, elapsed, difficulty):
     rating_label, rating_color, rating_msg = get_wpm_rating(wpm)
     acc_label, acc_color = get_accuracy_rating(word_acc)
     
-    print(f"  {C.BOLD}{C.WHITE}📊  RESULTS{C.RESET}")
+    print(f"  {C.BOLD}{C.WHITE} RESULTS{C.RESET}")
     print()
     hr("═")
     print()
@@ -273,7 +276,7 @@ def show_results(original, typed, wpm, word_acc, char_acc, elapsed, difficulty):
     print()
     
     # Motivation message
-    print(f"  {C.ITALIC if hasattr(C, 'ITALIC') else ''}{rating_color}✦ {rating_msg}{C.RESET}")
+    print(f"  {rating_color}✦ {rating_msg}{C.RESET}")
     print()
     
     # Highlighted comparison
@@ -315,7 +318,7 @@ def show_results(original, typed, wpm, word_acc, char_acc, elapsed, difficulty):
 def show_leaderboard():
     clear()
     banner()
-    print(f"  {C.BOLD}{C.YELLOW}🏆  LEADERBOARD{C.RESET}")
+    print(f"  {C.BOLD}{C.YELLOW} LEADERBOARD{C.RESET}")
     print()
     
     if not leaderboard:
@@ -323,7 +326,7 @@ def show_leaderboard():
     else:
         sorted_lb = sorted(leaderboard, key=lambda x: (-x["wpm"], -x["accuracy"]))
         
-        medals = ["🥇", "🥈", "🥉"] + ["  "] * 20
+        medals = ["1st", "2nd", "3rd"] + ["   "] * 20
         
         print(f"  {'#':<3}  {'Name':<15}  {'WPM':>5}  {'Accuracy':>8}  {'Diff':<8}  {'Time':>6}")
         hr()
@@ -345,7 +348,7 @@ def show_leaderboard():
 def goodbye():
     clear()
     banner()
-    print(f"\n  {C.BOLD}{C.MAGENTA}Thanks for playing! Keep typing! ⌨️{C.RESET}\n")
+    print(f"\n  {C.BOLD}{C.MAGENTA}Thanks for playing! Keep typing! {C.RESET}\n")
     time.sleep(1.5)
     clear()
 
@@ -378,5 +381,5 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print(f"\n\n  {C.YELLOW}Goodbye! Keep practicing! ⌨️{C.RESET}\n")
+        print(f"\n\n  {C.YELLOW}Goodbye! Keep practicing! {C.RESET}\n")
         sys.exit(0)
